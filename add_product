@@ -1,0 +1,30 @@
+addProduct = function(name, cat, price) {
+
+    var noOfRecords = db.products.find().count();
+    
+
+    var newId = noOfRecords + 1;
+    
+   
+    var document = {
+        productName: name,
+        productLine: cat,
+        productScale: "1:10",
+        productVendor: "Min Lin Diecast",
+        productDescription: "This replica features working kickstand, front suspension, gear-shift …",
+        quantityInStock: 933,
+        buyPrice: price,
+        MSRP: "95.7",
+        image: "data/1.jpg",
+        productID: newId
+    };
+    
+    
+    var result = db.products.insertOne(document);
+    
+    print("New product inserted with ID: " + newId);
+
+}
+
+addProduct("abc", "xyz", 202)
+db.products.find({ productID: 125})
